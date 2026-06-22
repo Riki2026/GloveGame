@@ -35,10 +35,10 @@ public partial class Glove : Node2D
 		switch (Side)
 		{
 			case GloveSide.LEFT:
-				slot = Player.GloveHolder.GetNode<Node2D>("Left");
+				slot = Game.Instance.GloveSlots.GetNode<Node2D>("Left");
 				break;
 			case GloveSide.RIGHT:
-				slot = Player.GloveHolder.GetNode<Node2D>("Right");
+				slot = Game.Instance.GloveSlots.GetNode<Node2D>("Right");
 				break;
 		}
 
@@ -52,7 +52,6 @@ public partial class Glove : Node2D
 			Reparent(Game.Instance.ProjectileHolder);
 		}
 
-		// ProjectileHolder.AddChild(this);
 		InitiateTravel(slot);
 	}
 
@@ -70,16 +69,17 @@ public partial class Glove : Node2D
 		{
 			Reparent(Game.Instance.ProjectileHolder);
 		}
-		// ProjectileHolder.AddChild(this);
+
 		InitiateTravel(Player);
 	}
-
 
 	private bool _isArrived;
 	private Node2D? _currentTargetNode;
 	private float _speed = 2400.0f;
 	private float _smooth_speed = 100.0f;
 	private Vector2 _velocity = Vector2.Zero;
+
+	public static Action<Glove, IGloveAttachable> GloveAttahced;
 
 	public void InitiateTravel(Node2D TargetNode)
 	{
@@ -137,5 +137,10 @@ public partial class Glove : Node2D
 
 		Tween tween = CreateTween();
 		tween.TweenProperty(this, "rotation", 0, 0.3).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
+	}
+
+	public void ReturnToPlayer()
+	{
+
 	}
 }

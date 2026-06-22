@@ -6,9 +6,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p0vlq"]
 size = Vector2(124, 124)
 
-[node name="Player" type="CharacterBody2D" unique_id=415987936 node_paths=PackedStringArray("GloveHolder")]
+[node name="player" type="CharacterBody2D" unique_id=415987936]
 script = ExtResource("1_v6fml")
-GloveHolder = NodePath("GloveHolder")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985073165]
 shape = SubResource("RectangleShape2D_p0vlq")
@@ -16,21 +15,4 @@ shape = SubResource("RectangleShape2D_p0vlq")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1187090875]
 texture = ExtResource("1_p0vlq")
 
-[node name="GloveHolder" type="Node2D" parent="." unique_id=1186034909]
-position = Vector2(23, -150)
-
-[node name="Left" type="Node2D" parent="GloveHolder" unique_id=1262694853]
-position = Vector2(-35, 20)
-
-[node name="Sprite2D" type="Sprite2D" parent="GloveHolder/Left" unique_id=915007020]
-visible = false
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_p0vlq")
-
-[node name="Right" type="Node2D" parent="GloveHolder" unique_id=238370501]
-position = Vector2(35, 20)
-
-[node name="Sprite2D" type="Sprite2D" parent="GloveHolder/Right" unique_id=1673254048]
-visible = false
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_p0vlq")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1351112836]

@@ -9,9 +9,6 @@ public partial class Player : CharacterBody2D
 	public Glove LeftGlove;
 	public Glove RightGlove;
 
-	[Export]
-	public Node2D GloveHolder { get; set; }
-
 	public override void _Ready()
 	{
 		PackedScene leftG = GD.Load<PackedScene>("res://scenes/left_glove.tscn");
@@ -28,7 +25,6 @@ public partial class Player : CharacterBody2D
 	{
 		HandleMovement(delta);
 		HandleGloves();
-		GloveHolderFollowsMouse(delta);
 	}
 
 
@@ -104,10 +100,5 @@ public partial class Player : CharacterBody2D
 				RightGlove.Eject();
 			}
 		}
-	}
-
-	public void GloveHolderFollowsMouse(double delta)
-	{
-		GloveHolder.GlobalPosition = GetViewport().GetMousePosition();
 	}
 }

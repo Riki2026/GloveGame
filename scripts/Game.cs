@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Game : Node
+public partial class Game : Node2D
 {
 	private static Game _instance = null;
 	public static Game Instance => _instance;
@@ -21,6 +21,8 @@ public partial class Game : Node
 	[Export]
 	public Node2D ProjectileHolder { get; set; }
 
+	[Export]
+	public Node2D GloveSlots { get; set; }
 
 	public override void _Ready()
 	{
@@ -28,5 +30,12 @@ public partial class Game : Node
 
 	public override void _Process(double delta)
 	{
+		GloveSlotsFollowCursor(delta);
+	}
+
+
+	public void GloveSlotsFollowCursor(double delta)
+	{
+		GloveSlots.GlobalPosition = GetGlobalMousePosition();
 	}
 }

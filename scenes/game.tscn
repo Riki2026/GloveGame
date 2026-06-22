@@ -1,13 +1,28 @@
 [gd_scene format=3 uid="uid://b2ah2n4fdb2ey"]
 
-[ext_resource type="PackedScene" uid="uid://b7r8rge6qiqej" path="res://scenes/Player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b7r8rge6qiqej" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dw6btw2ichwpa" path="res://scripts/Game.cs" id="1_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://bt43mvkg70g2t" path="res://icon.svg" id="3_lnu2h"]
 
-[node name="Game" type="Node2D" unique_id=671799625 node_paths=PackedStringArray("ProjectileHolder")]
+[node name="Game" type="Node2D" unique_id=671799625 node_paths=PackedStringArray("ProjectileHolder", "GloveSlots")]
 script = ExtResource("1_yqjtg")
 ProjectileHolder = NodePath("Projectiles")
+GloveSlots = NodePath("GloveSlots")
 
-[node name="Player" parent="." unique_id=415987936 instance=ExtResource("1_uwrxv")]
-position = Vector2(609, 321)
+[node name="player" parent="." unique_id=415987936 instance=ExtResource("1_uwrxv")]
+position = Vector2(575, 393)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1780984505]
+
+[node name="GloveSlots" type="Node2D" parent="." unique_id=1493804860]
+position = Vector2(23, -150)
+
+[node name="Left" type="Node2D" parent="GloveSlots" unique_id=669782476]
+position = Vector2(-34, 19)
+
+[node name="Right" type="Node2D" parent="GloveSlots" unique_id=1022146187]
+position = Vector2(35, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1344324348]
+position = Vector2(192, 188)
+texture = ExtResource("3_lnu2h")
