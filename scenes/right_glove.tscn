@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://qcr66y75rhqt"]
+
+[ext_resource type="Texture2D" uid="uid://bt43mvkg70g2t" path="res://icon.svg" id="1_4lhkc"]
+[ext_resource type="Script" uid="uid://y28augo1tha" path="res://scripts/Glove.cs" id="1_bhf54"]
+
+[node name="RightGlove" type="Node2D" unique_id=666138646]
+script = ExtResource("1_bhf54")
+Side = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=219469980]
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("1_4lhkc")
