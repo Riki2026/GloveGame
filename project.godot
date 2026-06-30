@@ -22,6 +22,9 @@ project/assembly_name="GloveGame"
 [file_customization]
 
 folder_colors={
+"res://assets/": "red",
+"res://assets/sounds/": "purple",
+"res://assets/textures/": "orange",
 "res://scenes/": "green",
 "res://scripts/": "yellow"
 }

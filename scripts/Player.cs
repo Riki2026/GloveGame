@@ -24,7 +24,6 @@ public partial class Player : CharacterBody2D
 	public override void _Process(double delta)
 	{
 		HandleMovement(delta);
-		HandleGloves();
 	}
 
 
@@ -49,56 +48,14 @@ public partial class Player : CharacterBody2D
 
 	public void HandleGloves()
 	{
-		// if (Input.IsActionJustPressed("left_glove_shoot") && !LeftGlove.IsEjected)
-		// {
-		// 	GD.Print("Left glove is shot out!");
-		// 	LeftGlove.Eject();
-		// }
-
-		// if (Input.IsActionJustPressed("right_glove_shoot") && !RightGlove.IsEjected)
-		// {
-		// 	GD.Print("Right glove is shot out!");
-		// 	RightGlove.Eject();
-		// }
-
-		// if (Input.IsActionJustPressed("left_glove_dock") && LeftGlove.IsEjected)
-		// {
-		// 	GD.Print("Left glove is docking!");
-		// 	LeftGlove.Dock();
-		// }
-
-		// if (Input.IsActionJustPressed("right_glove_dock") && RightGlove.IsEjected)
-		// {
-		// 	GD.Print("Right glove is docking!");
-		// 	RightGlove.Dock();
-		// }
-
-		if (Input.IsActionJustPressed("left_glove_shoot"))
+		if (Input.IsActionJustPressed("select_left_glove"))
 		{
-			if (LeftGlove.IsEjected)
-			{
-				GD.Print("Left glove is docking!");
-				LeftGlove.Dock();
-			}
-			else
-			{
-				GD.Print("Left glove is ejected!");
-				LeftGlove.Eject();
-			}
+			EventManager.EmitGloveSelectChanged(LeftGlove);
 		}
 
-		if (Input.IsActionJustPressed("right_glove_shoot"))
+		if (Input.IsActionJustPressed("select_right_glove"))
 		{
-			if (RightGlove.IsEjected)
-			{
-				GD.Print("Right glove is docking!");
-				RightGlove.Dock();
-			}
-			else
-			{
-				GD.Print("Right glove is ejected!");
-				RightGlove.Eject();
-			}
+			EventManager.EmitGloveSelectChanged(RightGlove);
 		}
 	}
 }

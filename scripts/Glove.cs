@@ -17,8 +17,14 @@ public partial class Glove : Node2D
 
 	public override void _Ready()
 	{
-
+		EventManager.GloveSelectChanged += OnGloveSelectChanged;
 	}
+
+	public override void _ExitTree()
+	{
+		EventManager.GloveSelectChanged -= OnGloveSelectChanged;
+	}
+
 
 	public override void _Process(double delta)
 	{
@@ -44,12 +50,12 @@ public partial class Glove : Node2D
 
 		if (GetParent() is null)
 		{
-			Game.Instance.ProjectileHolder.AddChild(this);
+			Game.Instance.Projectiles.AddChild(this);
 			GlobalPosition = Player.GlobalPosition;
 		}
 		else
 		{
-			Reparent(Game.Instance.ProjectileHolder);
+			Reparent(Game.Instance.Projectiles);
 		}
 
 		InitiateTravel(slot);
@@ -63,11 +69,11 @@ public partial class Glove : Node2D
 
 		if (GetParent() is null)
 		{
-			Game.Instance.ProjectileHolder.AddChild(this);
+			Game.Instance.Projectiles.AddChild(this);
 		}
 		else
 		{
-			Reparent(Game.Instance.ProjectileHolder);
+			Reparent(Game.Instance.Projectiles);
 		}
 
 		InitiateTravel(Player);
@@ -128,7 +134,7 @@ public partial class Glove : Node2D
 
 		if (targetNode == Player)
 		{
-			Game.Instance.ProjectileHolder.RemoveChild(this);
+			Game.Instance.Projectiles.RemoveChild(this);
 		}
 		else
 		{
@@ -141,6 +147,43 @@ public partial class Glove : Node2D
 
 	public void ReturnToPlayer()
 	{
+
+	}
+
+
+	// new code
+
+	public bool IsSelected { get; private set; }
+
+	public void OnGloveSelectChanged(Glove glove)
+	{
+		if (glove != this) return;
+
+		IsSelected = !IsSelected;
+
+		if (Side == GloveSide.LEFT)
+		{
+			if (IsSelected)
+			{
+				AudioManager.Instance.PlayLocalSound("left_glove_selected", GlobalPosition);
+			}
+			else
+			{
+				AudioManager.Instance.PlayLocalSound("left_glove_unselected", GlobalPosition);
+
+			}
+		}
+		else
+		{
+			if (IsSelected)
+			{
+				AudioManager.Instance.PlayLocalSound("right_glove_selected", GlobalPosition);
+			}
+			else
+			{
+				AudioManager.Instance.PlayLocalSound("right_glove_unselected", GlobalPosition);
+			}
+		}
 
 	}
 }

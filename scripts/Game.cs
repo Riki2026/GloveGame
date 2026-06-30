@@ -19,7 +19,7 @@ public partial class Game : Node2D
 	}
 
 	[Export]
-	public Node2D ProjectileHolder { get; set; }
+	public Node2D Projectiles { get; set; }
 
 	[Export]
 	public Node2D GloveSlots { get; set; }

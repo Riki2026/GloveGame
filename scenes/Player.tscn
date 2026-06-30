@@ -16,3 +16,5 @@ shape = SubResource("RectangleShape2D_p0vlq")
 texture = ExtResource("1_p0vlq")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1351112836]
+
+[node name="Sound" type="Node2D" parent="." unique_id=2128421844]
